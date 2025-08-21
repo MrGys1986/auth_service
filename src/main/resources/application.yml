@@ -1,11 +1,11 @@
 server:
-  port: 8081
+  port: ${PORT:8081}   # Railway inyecta PORT, local usa 8081 por defecto
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/authdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: authuser
-    password: authpass
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER}
+    password: ${DB_PASS}
   jpa:
     hibernate:
       ddl-auto: update
@@ -19,19 +19,19 @@ spring:
 
 app:
   cors:
-    allowed-origins: "http://localhost:5173,http://localhost:3000"
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
 
 security:
   jwt:
-    issuer: "auth-service"          # ⬅ Debe coincidir con el que exige catalog-service
-    access-token-minutes: 30
-    refresh-token-days: 7
+    issuer: ${JWT_ISSUER:auth-service}          # debe coincidir con catalog-service
+    access-token-minutes: ${JWT_ACCESS_MINUTES:30}
+    refresh-token-days: ${JWT_REFRESH_DAYS:7}
     key:
-      private-path: "keys/private_key.pem"  # ⬅ En classpath: src/main/resources/keys/...
-      public-path:  "keys/public_key.pem"
+      private-path: ${JWT_PRIVATE_PATH:keys/private_key.pem}
+      public-path:  ${JWT_PUBLIC_PATH:keys/public_key.pem}
 
 logging:
   level:
-    org.springframework.web: DEBUG
-    org.hibernate.SQL: DEBUG
-    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.web: INFO
+    org.hibernate.SQL: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
